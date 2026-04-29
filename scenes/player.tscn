@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://cmmfbo0wvdn53"]
+
+[ext_resource type="Script" uid="uid://bjv6h84l5np0h" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://dunp583vfh7x3" path="res://assets/sprites/notcrabspritesheet.png" id="2_g2els"]
+[ext_resource type="PackedScene" uid="uid://b0qiefya0nkm8" path="res://scenes/bullet.tscn" id="2_qhqgy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qhqgy"]
+atlas = ExtResource("2_g2els")
+region = Rect2(80, 160, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smehm"]
+atlas = ExtResource("2_g2els")
+region = Rect2(80, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dqkch"]
+atlas = ExtResource("2_g2els")
+region = Rect2(0, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qlg0r"]
+atlas = ExtResource("2_g2els")
+region = Rect2(0, 160, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tuyoq"]
+atlas = ExtResource("2_g2els")
+region = Rect2(0, 80, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fjrip"]
+atlas = ExtResource("2_g2els")
+region = Rect2(80, 80, 80, 80)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_smehm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qhqgy")
+}],
+"loop": true,
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smehm")
+}],
+"loop": true,
+"name": &"hurt",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dqkch")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qlg0r")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tuyoq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fjrip")
+}],
+"loop": true,
+"name": &"run",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qhqgy"]
+radius = 29.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fjrip"]
+radius = 25.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1268020273]
+script = ExtResource("1_g2els")
+bullet_scene = ExtResource("2_qhqgy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1931095688]
+sprite_frames = SubResource("SpriteFrames_smehm")
+animation = &"hurt"
+autoplay = "idle"
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=749883601]
+position = Vector2(0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1335997860]
+shape = SubResource("CircleShape2D_qhqgy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=196762147]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_fjrip")
+
+[node name="RayCastLeft" type="RayCast2D" parent="." unique_id=180001290]
+target_position = Vector2(-39, 0)
+
+[node name="RayCastRight" type="RayCast2D" parent="." unique_id=1819119480]
+target_position = Vector2(37, 0)
+
+[node name="RayCastUp" type="RayCast2D" parent="." unique_id=877153212]
+target_position = Vector2(0, -37)
+
+[node name="RayCastDown" type="RayCast2D" parent="." unique_id=957148610]
+target_position = Vector2(0, 36)
+
+[node name="MoveTimer" type="Timer" parent="." unique_id=569910864]
+wait_time = 0.25
+one_shot = true
+
+[node name="HurtTimer" type="Timer" parent="." unique_id=569467361]
+wait_time = 0.05
+
+[node name="DieTimer" type="Timer" parent="." unique_id=583844836]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1442766754]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=781104627]
+offset_left = 31.0
+offset_top = 24.0
+offset_right = 83.0
+offset_bottom = 47.0
+theme_type_variation = &"HeaderLarge"
+theme_override_colors/font_color = Color(1, 0.21960784, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
+[connection signal="timeout" from="MoveTimer" to="." method="_on_move_timer_timeout"]
+[connection signal="timeout" from="HurtTimer" to="." method="_on_hurt_timer_timeout"]
+[connection signal="timeout" from="DieTimer" to="." method="_on_die_timer_timeout"]
