@@ -1,7 +1,6 @@
 extends CharacterBody2D
+#class_name Blaster
 
-#const SPEED = 60
-#var direction = 0
 var move = true
 var smooth_normal = null
 var player_exited_hitbox = false
@@ -10,6 +9,7 @@ var player_in_blastbox = false
 var player_took_hit = false
 
 @export var animated_sprite: AnimatedSprite2D
+@export var blastbox: Area2D
 @export var blast_time: float = 0.0 # 0.0 for INF
 @export var direction: int = 0 # -1, 0, 1
 @export_range(1, 200) var speed: int = 60
@@ -21,6 +21,9 @@ var player_took_hit = false
 @onready var hurt_timer: Timer = $HurtTimer
 
 func _ready() -> void:
+	blastbox.body_entered.connect(_on_blastbox_body_entered)
+	blastbox.body_exited.connect(_on_blastbox_body_exited)
+	
 	if blast_time == 0.0:
 		blast_timer.set("wait_time", INF)
 	else:

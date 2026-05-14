@@ -1,4 +1,8 @@
+# Brackeys:
 # https://www.youtube.com/watch?v=LOhfqjmasi0
+# Export:
+# https://www.youtube.com/watch?v=CkQzRnDUEko
+# https://forum.godotengine.org/t/resolution-problems-with-web-export/112591
 # TODO:
 # - Make player walk on walls and ceiling 
 # - Shooting with mouse
@@ -19,12 +23,29 @@
 # - Add small rock for laser turret to go around
 # - Make char die and fall
 # - Change sprite to red when hurt
-#
 # - Put on Github and make playable on web
+# - Figure out reusability of blaster
+# - Invert color of ateroids and add halfcircle tile
+# - Waste time on shitty slime pixel art (it's learning experience)
+#
+# - Add new monsters and maybe make reusable enemy scene
+#   - Blue-purple-pink meduse with nozzles
+#   - Flying snake spitting venom (first flying around one asteroid, later around more)
+#   - Frog jumping from one rock to another and shooting tongue
+#   - Octopus moving between asteroids by grapping rocks (use big area to choose closest collider point to grab,
+#      use _draw() function to draw line or rectangle as tentacle)
+#   - Fly like creature with jet nozzles for movement
+#   - Bigger monsters can fly between asteroids using nozzles and interact somehow with asteroids,
+#     one such monster can be big IK spider walking over asteroids, 
+#     other monsters can be similar to sea creatures (fish, meduses, subnautica like monsters)
+#
 # - Make playable level with current assets
 # - Add jump spring
 # - Make health adding area
-# - Think of another monster to add
+# - Put timer on monster for changing direction after while (for bigger asteroids)
+# - Make smooth "artificial" surface tiles, that player is unable to grap onto, 
+#  and maybe is only able to catch onto with grapling hook (that is usable with right mouse click) 
+# - Make player more pretty?
 #
 # LONGTERM:
 # - Add water tiles to be used on big asteroids
@@ -125,7 +146,6 @@ func _physics_process(delta: float) -> void:
 			# Check if char left ground
 			if ray_down.is_colliding():
 				if jump_happened:
-					#animated_sprite.play("fall")
 					jumping = false
 					jump_happened = false
 			else: 

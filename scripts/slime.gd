@@ -8,10 +8,10 @@ var move = true
 var player_exited_hitbox = false
 var player_exited_view = false
 @onready var ray_down: RayCast2D = $RayCastDown
-@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var collision_attack_timer: Timer = $CollisionAttackTimer
 @onready var bullet_attack_timer: Timer = $BulletAttackTimer
 @export var bullet_scene: PackedScene
+@export var animated_sprite: AnimatedSprite2D
 
 func _physics_process(delta: float) -> void:
 	if move:
@@ -60,11 +60,13 @@ func _bullet_attack():
 func _on_view_body_entered(body: Node2D) -> void:
 	if body is Player:
 		player_exited_view = false
+		animated_sprite.play("attack")
 		_bullet_attack()
 
 func _on_view_body_exited(body: Node2D) -> void:
 	if body is Player:
 		player_exited_view = true
+		animated_sprite.play("default")
 
 func _on_bullet_attack_timer_timeout() -> void:
 	if not player_exited_view:

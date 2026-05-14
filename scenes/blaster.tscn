@@ -8,11 +8,9 @@ radius = 28.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_5ahnl"]
 radius = 39.115215
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_5ahnl"]
-size = Vector2(50, 127)
-
-[node name="Blaster" type="CharacterBody2D" unique_id=1147154326]
+[node name="Blaster" type="CharacterBody2D" unique_id=1147154326 node_paths=PackedStringArray("animated_sprite")]
 script = ExtResource("1_5ahnl")
+animated_sprite = NodePath("")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=31472207]
 position = Vector2(0, 48)
@@ -36,16 +34,8 @@ one_shot = true
 position = Vector2(0, 48)
 shape = SubResource("CircleShape2D_5ahnl")
 
-[node name="Blastbox" type="Area2D" parent="." unique_id=638320137]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Blastbox" unique_id=1433558401]
-position = Vector2(0, -7.5)
-shape = SubResource("RectangleShape2D_5ahnl")
-
 [connection signal="timeout" from="CollisionAttackTimer" to="." method="_on_collision_attack_timer_timeout"]
 [connection signal="timeout" from="BlastTimer" to="." method="_on_blast_timer_timeout"]
 [connection signal="timeout" from="HurtTimer" to="." method="_on_hurt_timer_timeout"]
 [connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
 [connection signal="body_exited" from="Hitbox" to="." method="_on_hitbox_body_exited"]
-[connection signal="body_entered" from="Blastbox" to="." method="_on_blastbox_body_entered"]
-[connection signal="body_exited" from="Blastbox" to="." method="_on_blastbox_body_exited"]

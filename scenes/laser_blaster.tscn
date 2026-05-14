@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://ckenfcp7ietlu"]
+
+[ext_resource type="PackedScene" uid="uid://dkbkmcgkkh0vs" path="res://scenes/blaster.tscn" id="1_pkc07"]
+[ext_resource type="Texture2D" uid="uid://dvk8c2j8jmr7g" path="res://assets/sprites/laserblaster.png" id="3_gx1cg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gx1cg"]
+size = Vector2(26, 125)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e8uag"]
+atlas = ExtResource("3_gx1cg")
+region = Rect2(80, 0, 80, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gx1cg"]
+atlas = ExtResource("3_gx1cg")
+region = Rect2(160, 0, 80, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rc237"]
+atlas = ExtResource("3_gx1cg")
+region = Rect2(0, 0, 80, 160)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rc237"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e8uag")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gx1cg")
+}],
+"loop": true,
+"name": &"blasting",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rc237")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="LaserBlaster" unique_id=1147154326 node_paths=PackedStringArray("animated_sprite", "blastbox") instance=ExtResource("1_pkc07")]
+animated_sprite = NodePath("AnimatedSprite2D")
+blastbox = NodePath("Blastbox")
+
+[node name="Blastbox" type="Area2D" parent="." index="6" unique_id=1668355094]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Blastbox" index="0" unique_id=2050858643]
+position = Vector2(-1, -11.5)
+shape = SubResource("RectangleShape2D_gx1cg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="7" unique_id=1272618609]
+sprite_frames = SubResource("SpriteFrames_rc237")
+animation = &"blasting"
+autoplay = "idle"
+frame_progress = 0.32298717

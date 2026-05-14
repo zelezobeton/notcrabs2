@@ -5,12 +5,12 @@
 [ext_resource type="Texture2D" uid="uid://da83k6bdy5hko" path="res://assets/sprites/notcrabstilemap.png" id="2_iywne"]
 [ext_resource type="PackedScene" uid="uid://du37owtme81yb" path="res://scenes/slime.tscn" id="2_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://bqn6ynpq0218d" path="res://scenes/killzone.tscn" id="3_lnu2h"]
+[ext_resource type="Texture2D" uid="uid://c30pxabf2cxqd" path="res://assets/sprites/myslime.png" id="5_kvpfn"]
 [ext_resource type="PackedScene" uid="uid://dqojtslkbmqkh" path="res://scenes/canon_turret.tscn" id="5_p57ef"]
 [ext_resource type="PackedScene" uid="uid://cpht2ol4yjkgi" path="res://scenes/space_mine.tscn" id="6_u5sy4"]
 [ext_resource type="PackedScene" uid="uid://bexk3uft4nt3m" path="res://scenes/ground_mine.tscn" id="8_0tnpc"]
-[ext_resource type="PackedScene" uid="uid://dkbkmcgkkh0vs" path="res://scenes/blaster.tscn" id="9_vtaks"]
-[ext_resource type="Texture2D" uid="uid://dvk8c2j8jmr7g" path="res://assets/sprites/laserblaster.png" id="10_kvpfn"]
-[ext_resource type="Texture2D" uid="uid://qcixsvtuyycq" path="res://assets/sprites/fireblaster.png" id="11_dinhu"]
+[ext_resource type="PackedScene" uid="uid://cuws5o4mdnd5q" path="res://scenes/fire_blaster.tscn" id="8_vtaks"]
+[ext_resource type="PackedScene" uid="uid://ckenfcp7ietlu" path="res://scenes/laser_blaster.tscn" id="10_vtaks"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iywne"]
 texture = ExtResource("2_iywne")
@@ -25,82 +25,98 @@ texture_region_size = Vector2i(80, 80)
 3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, 36.871033, 18.88517, 31.295425, 5.3957634, 24.460785, -6.4749146, 16.187286, -17.266438, 4.3166122, -26.079515, -7.733925, -33.273865, -22.482338, -37.95019)
 0:1/0 = 0
 0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-28.439774, -29.493095, -22.5, -34, -15.799881, -37.393032, -9, -39, -0.52667236, -40, 8, -39, 15.009872, -37.1297, 23, -33, 28.703094, -28.43977, 33, -22.5, 36.07637, -16.589867, 38.5, -10, 40, -1.8433189, 39, 7, 36.603027, 14.219887, 33, 21, 28.703094, 26.85978, 23.5, 31.5, 16.853195, 35.549713, 9.5, 38.5, 0.7899933, 40, -8, 38.5, -15.273209, 36.076378, -23, 32.5, -29.229767, 27.64978, -33.5, 21, -37.1297, 14.219887, -39, 8.5, -40, 0, -38.5, -10.5, -35.81305, -17.906523, -32.5, -24)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, -31, -40, -23, -37, -15.5, -33, -10.5, -27.5, -5.5, -22.5, -2.5, -16.5, 0, -9.5, 0.5, -1.5, 0, 8, -2.5, 16, -6.5, 23, -11.5, 28, -17, 33, -24.5, 36.5, -31, 38.5, -40, 40)
 
 [sub_resource type="TileSet" id="TileSet_p57ef"]
 tile_size = Vector2i(80, 80)
 physics_layer_0/collision_layer = 1
 sources/1 = SubResource("TileSetAtlasSource_iywne")
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_dinhu"]
-atlas = ExtResource("10_kvpfn")
-region = Rect2(80, 0, 80, 160)
+[sub_resource type="AtlasTexture" id="AtlasTexture_pjw23"]
+atlas = ExtResource("5_kvpfn")
+region = Rect2(80, 0, 80, 80)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_trtic"]
-atlas = ExtResource("10_kvpfn")
-region = Rect2(160, 0, 80, 160)
+[sub_resource type="AtlasTexture" id="AtlasTexture_fd6lc"]
+atlas = ExtResource("5_kvpfn")
+region = Rect2(240, 0, 80, 80)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_kvuet"]
-atlas = ExtResource("10_kvpfn")
-region = Rect2(0, 0, 80, 160)
+[sub_resource type="AtlasTexture" id="AtlasTexture_n6pvg"]
+atlas = ExtResource("5_kvpfn")
+region = Rect2(0, 0, 80, 80)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_trtic"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_dinhu")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_trtic")
-}],
-"loop": true,
-"name": &"blasting",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_kvuet")
-}],
-"loop": true,
-"name": &"idle",
-"speed": 5.0
-}]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5ahnl"]
-atlas = ExtResource("11_dinhu")
-region = Rect2(80, 0, 80, 160)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2x2ck"]
-atlas = ExtResource("11_dinhu")
-region = Rect2(160, 0, 80, 160)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_drrik"]
-atlas = ExtResource("11_dinhu")
-region = Rect2(0, 0, 80, 160)
+[sub_resource type="AtlasTexture" id="AtlasTexture_2npkn"]
+atlas = ExtResource("5_kvpfn")
+region = Rect2(160, 0, 80, 80)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_dinhu"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_5ahnl")
+"texture": SubResource("AtlasTexture_pjw23")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_2x2ck")
+"texture": SubResource("AtlasTexture_fd6lc")
 }],
 "loop": true,
-"name": &"blasting",
+"name": &"attack",
 "speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_drrik")
+"texture": SubResource("AtlasTexture_n6pvg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2npkn")
 }],
 "loop": true,
-"name": &"idle",
-"speed": 5.0
+"name": &"default",
+"speed": 3.0
 }]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_lbhrr"]
 distance = -80.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kvpfn"]
+atlas = ExtResource("5_kvpfn")
+region = Rect2(80, 80, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dinhu"]
+atlas = ExtResource("5_kvpfn")
+region = Rect2(240, 80, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kvuet"]
+atlas = ExtResource("5_kvpfn")
+region = Rect2(0, 80, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_trtic"]
+atlas = ExtResource("5_kvpfn")
+region = Rect2(160, 80, 80, 80)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kvpfn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kvpfn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dinhu")
+}],
+"loop": true,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kvuet")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_trtic")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
 
 [node name="Game" type="Node2D" unique_id=1205872938]
 
@@ -117,7 +133,7 @@ texture = ExtResource("1_gee14")
 [node name="TileMaps" type="Node2D" parent="." unique_id=2066881894]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="TileMaps" unique_id=1359604426]
-tile_map_data = PackedByteArray("AAADAPX/AQAAAAAAAAADAPb/AQAAAAAAAAAEAPX/AQADAAAAAGAFAPT/AQACAAAAADAFAPP/AQACAAAAAFAEAPP/AQACAAAAAAAEAPT/AQAAAAAAAAADAPT/AQADAAAAAFACAPX/AQACAAAAAAACAPb/AQACAAAAAGADAPf/AQADAAAAAAAEAPj/AQACAAAAAGAFAPj/AQACAAAAADAFAPf/AQACAAAAAFAEAPf/AQAAAAAAAAAEAPb/AQADAAAAADAAAPj/AQACAAAAAAAAAPn/AQACAAAAAGABAPj/AQAAAAAAAAABAPn/AQAAAAAAAAACAPj/AQACAAAAAFACAPn/AQACAAAAADAHAPX/AQACAAAAAAAIAPX/AQACAAAAAFAIAPb/AQACAAAAADAHAPb/AQACAAAAAGALAPP/AQACAAAAAAAMAPP/AQACAAAAAFALAPT/AQAAAAAAAAAMAPT/AQAAAAAAAAALAPX/AQAAAAAAAAAMAPX/AQAAAAAAAAAMAPb/AQACAAAAADALAPb/AQACAAAAAGD///X/AQAAAAEAAAABAPL/AQAAAAEAAAA=")
+tile_map_data = PackedByteArray("AAADAPX/AQAAAAAAAAADAPb/AQAAAAAAAAAEAPX/AQADAAAAAGAFAPT/AQACAAAAADAFAPP/AQACAAAAAFAEAPP/AQACAAAAAAAEAPT/AQAAAAAAAAADAPT/AQADAAAAAFACAPX/AQACAAAAAAACAPb/AQACAAAAAGADAPf/AQADAAAAAAAEAPj/AQACAAAAAGAFAPj/AQACAAAAADAFAPf/AQACAAAAAFAEAPf/AQAAAAAAAAAEAPb/AQADAAAAADAAAPj/AQACAAAAAAAAAPn/AQACAAAAAGABAPj/AQAAAAAAAAABAPn/AQAAAAAAAAACAPj/AQACAAAAAFACAPn/AQACAAAAADAHAPX/AQACAAAAAAAIAPX/AQACAAAAAFAIAPb/AQACAAAAADAHAPb/AQACAAAAAGALAPP/AQACAAAAAAAMAPP/AQACAAAAAFALAPT/AQAAAAAAAAAMAPT/AQAAAAAAAAALAPX/AQAAAAAAAAAMAPX/AQAAAAAAAAAMAPb/AQACAAAAADALAPb/AQACAAAAAGD///X/AQAAAAEAAAABAPL/AQAAAAEAAAAEAPv/AQABAAEAADAGAPv/AQABAAEAAAAFAPv/AQAAAAAAAAD8//r/AQAAAAAAAAD9//r/AQADAAAAADD8//n/AQABAAEAAGD+//v/AQABAAEAAAD9//v/AQAAAAAAAAD8//v/AQACAAAAAGA=")
 tile_set = SubResource("TileSet_p57ef")
 
 [node name="Player" parent="." unique_id=1268020273 instance=ExtResource("1_uwrxv")]
@@ -126,13 +142,19 @@ position = Vector2(129, -669)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=2122267808]
 position = Vector2(1, 5)
-zoom = Vector2(2, 2)
+zoom = Vector2(1.5, 1.5)
 limit_bottom = 80
 limit_smoothed = true
 position_smoothing_enabled = true
 
-[node name="Slime" parent="." unique_id=867223202 instance=ExtResource("2_lbhrr")]
+[node name="Slime" parent="." unique_id=867223202 node_paths=PackedStringArray("animated_sprite") instance=ExtResource("2_lbhrr")]
 position = Vector2(394, -744)
+animated_sprite = NodePath("AnimatedSprite2D")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Slime" unique_id=1617930932]
+sprite_frames = SubResource("SpriteFrames_dinhu")
+animation = &"attack"
+autoplay = "default"
 
 [node name="CanonTurret" parent="." unique_id=1855542176 instance=ExtResource("5_p57ef")]
 position = Vector2(643, -918)
@@ -148,27 +170,29 @@ rotation = -0.63421035
 position = Vector2(16.000015, -655)
 rotation = -0.63421035
 
-[node name="Laserblaster" parent="." unique_id=1147154326 node_paths=PackedStringArray("animated_sprite") instance=ExtResource("9_vtaks")]
-position = Vector2(119, -1198)
-animated_sprite = NodePath("AnimatedSprite2D")
-direction = -1
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Laserblaster" unique_id=422952481]
-sprite_frames = SubResource("SpriteFrames_trtic")
-animation = &"blasting"
-autoplay = "idle"
-
-[node name="Fireblaster" parent="." unique_id=855368279 node_paths=PackedStringArray("animated_sprite") instance=ExtResource("9_vtaks")]
-position = Vector2(-38, -958)
-animated_sprite = NodePath("FireSprites")
+[node name="FireBlaster" parent="." unique_id=1355146833 instance=ExtResource("8_vtaks")]
+position = Vector2(-39, -956)
 direction = 1
 
-[node name="FireSprites" type="AnimatedSprite2D" parent="Fireblaster" unique_id=1923604840]
-sprite_frames = SubResource("SpriteFrames_dinhu")
-animation = &"blasting"
-autoplay = "idle"
+[node name="LaserBlaster" parent="." unique_id=504309235 instance=ExtResource("10_vtaks")]
+position = Vector2(120, -1197)
+direction = 1
+
+[node name="LaserBlaster2" parent="." unique_id=1147154326 instance=ExtResource("10_vtaks")]
+position = Vector2(442, -477)
+direction = -1
 
 [node name="Killzone" parent="." unique_id=97206475 instance=ExtResource("3_lnu2h")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=1926593895]
 shape = SubResource("WorldBoundaryShape2D_lbhrr")
+
+[node name="Slime2" parent="." unique_id=1487323917 node_paths=PackedStringArray("animated_sprite") instance=ExtResource("2_lbhrr")]
+position = Vector2(-281, -543)
+animated_sprite = NodePath("AnimatedSprite2D")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Slime2" unique_id=1674075671]
+sprite_frames = SubResource("SpriteFrames_kvpfn")
+animation = &"attack"
+autoplay = "default"
+frame_progress = 0.44985557
