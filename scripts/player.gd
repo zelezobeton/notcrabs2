@@ -27,6 +27,11 @@
 # - Figure out reusability of blaster
 # - Invert color of ateroids and add halfcircle tile
 # - Waste time on shitty slime pixel art (it's learning experience)
+# - Brainstorm orbiting of asteroids - decided not to do that for close future
+# - Use asteroid tilemap from before
+#
+# - Implement grapling hook
+# - Create asteroid full of caves and tunnels using tilemap for asteroids
 #
 # - Add new monsters and maybe make reusable enemy scene
 #   - Blue-purple-pink meduse with nozzles
@@ -38,7 +43,6 @@
 #   - Bigger monsters can fly between asteroids using nozzles and interact somehow with asteroids,
 #     one such monster can be big IK spider walking over asteroids, 
 #     other monsters can be similar to sea creatures (fish, meduses, subnautica like monsters)
-#
 # - Make playable level with current assets
 # - Add jump spring
 # - Make health adding area
@@ -48,8 +52,11 @@
 # - Make player more pretty?
 #
 # LONGTERM:
+# - Make planets full of caves and tunnels. The surface can be full of lakes, mountains.
+#   The center should be full of lava, with lava pits, lavafalls and lava geysers
 # - Add water tiles to be used on big asteroids
-# - Make camera follow rotation of player (with lerp)? Might be too disorienting though with fast rotations
+# - Make camera follow rotation of player (with lerp)? Might be too disorienting though with fast rotations.
+#   No, camera should probably be rotating respective to gravitational pull (current planet)
 # - Use inverse kinematics for character and monster leg movement
 #   - Individual body parts can be destructible too
 # - Destructible terrain
@@ -75,8 +82,6 @@ const EXPLOSION_SPEED = 1000
 @onready var die_timer: Timer = $DieTimer
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var hurt_timer: Timer = $HurtTimer
-
-var different_normal: Vector2 = Vector2.UP
 
 var jumping = false
 var jump_happened = false
@@ -157,12 +162,6 @@ func _physics_process(delta: float) -> void:
 	else:
 		if ray_down.is_colliding():
 			var normal = ray_down.get_collision_normal()
-			#print("normal", normal)
-			#if different_normal != normal:
-				#print("different_normal", different_normal)
-				#normal = ((normal + different_normal) / 2).normalized()
-				#print("new_normal", normal)
-				#different_normal = normal
 			var target_rotation = normal.angle() + PI/2
 			rotation = lerp_angle(rotation, target_rotation, 0.2)
 			var tangent = Vector2(normal.y, -normal.x)
@@ -185,6 +184,10 @@ func _physics_process(delta: float) -> void:
 			falling = true
 
 	move_and_slide()
+	
+	# Close with ESC
+	if Input.is_action_pressed("ui_cancel"):
+		get_tree().quit()
 
 func _on_move_timer_timeout() -> void:
 	move_away_from = null
@@ -203,8 +206,8 @@ func take_hit():
 		animated_sprite.play("hurt")
 		die = true
 
-func move_away(position):
-	move_away_from = position
+func move_away(pos):
+	move_away_from = pos
 
 func _ready() -> void:
 	label.text = "Health: " + str(health)

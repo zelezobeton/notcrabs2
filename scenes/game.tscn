@@ -74,9 +74,6 @@ animations = [{
 "speed": 3.0
 }]
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_lbhrr"]
-distance = -80.0
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_kvpfn"]
 atlas = ExtResource("5_kvpfn")
 region = Rect2(80, 80, 80, 80)
@@ -118,6 +115,8 @@ animations = [{
 "speed": 3.0
 }]
 
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_kvpfn"]
+
 [node name="Game" type="Node2D" unique_id=1205872938]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2017862185]
@@ -133,22 +132,24 @@ texture = ExtResource("1_gee14")
 [node name="TileMaps" type="Node2D" parent="." unique_id=2066881894]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="TileMaps" unique_id=1359604426]
-tile_map_data = PackedByteArray("AAADAPX/AQAAAAAAAAADAPb/AQAAAAAAAAAEAPX/AQADAAAAAGAFAPT/AQACAAAAADAFAPP/AQACAAAAAFAEAPP/AQACAAAAAAAEAPT/AQAAAAAAAAADAPT/AQADAAAAAFACAPX/AQACAAAAAAACAPb/AQACAAAAAGADAPf/AQADAAAAAAAEAPj/AQACAAAAAGAFAPj/AQACAAAAADAFAPf/AQACAAAAAFAEAPf/AQAAAAAAAAAEAPb/AQADAAAAADAAAPj/AQACAAAAAAAAAPn/AQACAAAAAGABAPj/AQAAAAAAAAABAPn/AQAAAAAAAAACAPj/AQACAAAAAFACAPn/AQACAAAAADAHAPX/AQACAAAAAAAIAPX/AQACAAAAAFAIAPb/AQACAAAAADAHAPb/AQACAAAAAGALAPP/AQACAAAAAAAMAPP/AQACAAAAAFALAPT/AQAAAAAAAAAMAPT/AQAAAAAAAAALAPX/AQAAAAAAAAAMAPX/AQAAAAAAAAAMAPb/AQACAAAAADALAPb/AQACAAAAAGD///X/AQAAAAEAAAABAPL/AQAAAAEAAAAEAPv/AQABAAEAADAGAPv/AQABAAEAAAAFAPv/AQAAAAAAAAD8//r/AQAAAAAAAAD9//r/AQADAAAAADD8//n/AQABAAEAAGD+//v/AQABAAEAAAD9//v/AQAAAAAAAAD8//v/AQACAAAAAGA=")
+tile_map_data = PackedByteArray("AAADAPX/AQAAAAAAAAADAPb/AQAAAAAAAAAEAPX/AQADAAAAAGAFAPT/AQACAAAAADAFAPP/AQACAAAAAFAEAPP/AQACAAAAAAAEAPT/AQAAAAAAAAADAPT/AQADAAAAAFACAPX/AQACAAAAAAACAPb/AQACAAAAAGADAPf/AQADAAAAAAAEAPj/AQACAAAAAGAFAPj/AQACAAAAADAFAPf/AQACAAAAAFAEAPf/AQAAAAAAAAAEAPb/AQADAAAAADAAAPj/AQACAAAAAAAAAPn/AQACAAAAAGABAPj/AQAAAAAAAAABAPn/AQAAAAAAAAACAPj/AQACAAAAAFACAPn/AQACAAAAADAHAPX/AQACAAAAAAAIAPX/AQACAAAAAFAIAPb/AQACAAAAADAHAPb/AQACAAAAAGALAPP/AQACAAAAAAAMAPP/AQACAAAAAFALAPT/AQAAAAAAAAAMAPT/AQAAAAAAAAALAPX/AQAAAAAAAAAMAPX/AQAAAAAAAAAMAPb/AQACAAAAADALAPb/AQACAAAAAGD///X/AQAAAAEAAAABAPL/AQAAAAEAAAAFAPv/AQAAAAAAAAD8//r/AQAAAAAAAAD9//r/AQADAAAAADD8//n/AQABAAEAAGD+//v/AQABAAEAAAD9//v/AQAAAAAAAAD8//v/AQACAAAAAGAFAPr/AQABAAEAAGAEAPz/AQADAAAAAFAFAPz/AQACAAAAADAEAP3/AQADAAAAAGADAP3/AQACAAAAAAADAP7/AQAAAAAAAAACAP//AQADAAAAAFAEAP//AQADAAAAADADAP//AQAAAAAAAAABAAAAAQACAAAAAAABAAEAAQACAAAAAGACAAAAAQAAAAAAAAACAAEAAQAAAAAAAAAFAP//AQADAAAAAFAGAP7/AQACAAAAAAAHAP7/AQACAAAAAFAHAP//AQACAAAAADAGAAAAAQADAAAAAGAGAP//AQAAAAAAAAADAAEAAQAAAAAAAAADAAAAAQAAAAAAAAAEAAAAAQAAAAAAAAAFAAAAAQAAAAAAAAAEAAEAAQAAAAAAAAAFAAEAAQAAAAAAAAACAAIAAQADAAAAAAACAAMAAQADAAAAAFABAAMAAQADAAAAADAAAAIAAQACAAAAAFD//wIAAQABAAEAADAAAAMAAQADAAAAAAAAAAQAAQADAAAAAFD//wUAAQABAAEAADAAAAUAAQAAAAAAAAABAAUAAQAAAAAAAAACAAUAAQAAAAAAAAADAAUAAQACAAAAADABAAQAAQAAAAAAAAACAAQAAQAAAAAAAAADAAQAAQAAAAAAAAADAAMAAQAAAAAAAAADAAIAAQAAAAAAAAAEAAIAAQADAAAAAGAFAAIAAQADAAAAAAAGAAMAAQACAAAAAGAHAAMAAQACAAAAADAHAAIAAQACAAAAAFAGAAEAAQADAAAAADAGAAIAAQAAAAAAAAA=")
 tile_set = SubResource("TileSet_p57ef")
 
 [node name="Player" parent="." unique_id=1268020273 instance=ExtResource("1_uwrxv")]
 unique_name_in_owner = true
-position = Vector2(129, -669)
+z_index = 5
+position = Vector2(125, -668)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=2122267808]
 position = Vector2(1, 5)
 zoom = Vector2(1.5, 1.5)
+limit_enabled = false
 limit_bottom = 80
 limit_smoothed = true
 position_smoothing_enabled = true
 
 [node name="Slime" parent="." unique_id=867223202 node_paths=PackedStringArray("animated_sprite") instance=ExtResource("2_lbhrr")]
-position = Vector2(394, -744)
+position = Vector2(406, -746)
 animated_sprite = NodePath("AnimatedSprite2D")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Slime" unique_id=1617930932]
@@ -156,39 +157,8 @@ sprite_frames = SubResource("SpriteFrames_dinhu")
 animation = &"attack"
 autoplay = "default"
 
-[node name="CanonTurret" parent="." unique_id=1855542176 instance=ExtResource("5_p57ef")]
-position = Vector2(643, -918)
-
-[node name="SpaceMine" parent="." unique_id=537894824 instance=ExtResource("6_u5sy4")]
-position = Vector2(963, -1090)
-
-[node name="GroundMine" parent="." unique_id=1277297519 instance=ExtResource("8_0tnpc")]
-position = Vector2(267.00006, -926.99994)
-rotation = -0.63421035
-
-[node name="GroundMine2" parent="." unique_id=884007811 instance=ExtResource("8_0tnpc")]
-position = Vector2(16.000015, -655)
-rotation = -0.63421035
-
-[node name="FireBlaster" parent="." unique_id=1355146833 instance=ExtResource("8_vtaks")]
-position = Vector2(-39, -956)
-direction = 1
-
-[node name="LaserBlaster" parent="." unique_id=504309235 instance=ExtResource("10_vtaks")]
-position = Vector2(120, -1197)
-direction = 1
-
-[node name="LaserBlaster2" parent="." unique_id=1147154326 instance=ExtResource("10_vtaks")]
-position = Vector2(442, -477)
-direction = -1
-
-[node name="Killzone" parent="." unique_id=97206475 instance=ExtResource("3_lnu2h")]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=1926593895]
-shape = SubResource("WorldBoundaryShape2D_lbhrr")
-
 [node name="Slime2" parent="." unique_id=1487323917 node_paths=PackedStringArray("animated_sprite") instance=ExtResource("2_lbhrr")]
-position = Vector2(-281, -543)
+position = Vector2(-279, -547)
 animated_sprite = NodePath("AnimatedSprite2D")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Slime2" unique_id=1674075671]
@@ -196,3 +166,33 @@ sprite_frames = SubResource("SpriteFrames_kvpfn")
 animation = &"attack"
 autoplay = "default"
 frame_progress = 0.44985557
+
+[node name="CanonTurret" parent="." unique_id=1855542176 instance=ExtResource("5_p57ef")]
+position = Vector2(641, -918)
+
+[node name="GroundMine" parent="." unique_id=1277297519 instance=ExtResource("8_0tnpc")]
+position = Vector2(4.999983, -646)
+rotation = -0.63421035
+scale = Vector2(0.9999999, 0.9999999)
+
+[node name="GroundMine2" parent="." unique_id=884007811 instance=ExtResource("8_0tnpc")]
+position = Vector2(261.99997, -924)
+rotation = -0.63421035
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="SpaceMine" parent="." unique_id=537894824 instance=ExtResource("6_u5sy4")]
+position = Vector2(962, -1088)
+
+[node name="FireBlaster" parent="." unique_id=1355146833 instance=ExtResource("8_vtaks")]
+position = Vector2(-36, -958)
+direction = 1
+
+[node name="LaserBlaster" parent="." unique_id=504309235 instance=ExtResource("10_vtaks")]
+position = Vector2(122, -1199)
+direction = 1
+
+[node name="Killzone" parent="." unique_id=97206475 instance=ExtResource("3_lnu2h")]
+position = Vector2(4, 557)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=1926593895]
+shape = SubResource("WorldBoundaryShape2D_kvpfn")
